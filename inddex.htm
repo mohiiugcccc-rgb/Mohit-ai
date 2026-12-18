@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohit AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#090d25;
+ color:white;
+}
+header{
+ background:linear-gradient(100deg,#5425bd,#1268dc);
+ padding:22px;
+ text-align:center;
+ font-size:27px;
+ font-weight:bold;
+}
+.sub{text-align:center;color:#c9d6ff;padding:12px}
+.chat{
+ margin:15px;
+ height:65vh;
+ overflow-y:auto;
+ background:#141b39;
+ border-radius:15px;
+ padding:15px;
+}
+.msg{
+ padding:12px;
+ border-radius:12px;
+ margin:10px 0;
+ max-width:90%;
+ line-height:1.5;
+}
+.bot{background:#343d70}
+.user{background:#593ac4;margin-left:auto}
+.bottom{
+ position:fixed;
+ bottom:0;
+ width:100%;
+ padding:12px;
+ display:flex;
+ gap:8px;
+ background:#101630;
+}
+input{
+ flex:1;
+ padding:14px;
+ border-radius:25px;
+ border:1px solid #6979bd;
+ background:#20294c;
+ color:white;
+ font-size:16px;
+}
+button{
+ border:0;
+ border-radius:25px;
+ padding:12px 18px;
+ color:white;
+ background:#7045e8;
+ font-size:16px;
+}
+</style>
+</head>
+<body>
+<header>💜 Mohit AI</header>
+<div class="sub">आपका अपना Personal AI Assistant</div>
+
+<div class="chat" id="chat">
+<div class="msg bot">
+नमस्ते! 🙏 मैं Mohit AI हूँ। आप मुझसे कुछ भी पूछ सकते हैं।
+</div>
+</div>
+
+<div class="bottom">
+<input id="question" placeholder="यहाँ अपना सवाल लिखें...">
+<button onclick="send()">भेजें</button>
+</div>
+
+<script>
+function send(){
+ let input=document.getElementById("question");
+ let q=input.value.trim();
+ if(!q)return;
+
+ let chat=document.getElementById("chat");
+
+ let user=document.createElement("div");
+ user.className="msg user";
+ user.textContent=q;
+ chat.appendChild(user);
+
+ let bot=document.createElement("div");
+ bot.className="msg bot";
+ bot.textContent="नमस्ते! मैं Mohit AI का शुरुआती संस्करण हूँ। अभी मेरा AI सर्वर कनेक्ट नहीं हुआ है।";
+ chat.appendChild(bot);
+
+ input.value="";
+ chat.scrollTop=chat.scrollHeight;
+}
+</script>
+</body>
+</html>
